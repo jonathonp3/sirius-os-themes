@@ -1,2 +1,33 @@
-# sirius-os-themes
-Shared themes for Sirius OS applications
+# Sirius OS Themes
+
+Shared GTK themes for Sirius OS applications. Each theme lives in its own
+directory with an install/uninstall script, a palette README, and a preview
+screenshot.
+
+## Available themes
+
+### Mocha Blue
+
+A dark GTK4/libadwaita theme inspired by Catppuccin Mocha with gradient-blue
+accents. See the [Mocha Blue README](mocha-blue/README.md) for the full palette,
+limits, and details.
+
+![Mocha Blue GTK4 preview](mocha-blue/screenshots/preview.png)
+
+Install and apply:
+
+```bash
+git clone https://github.com/jonathonp3/sirius-os-themes.git
+cd sirius-os-themes
+./mocha-blue/install.sh
+gsettings set org.gnome.desktop.interface gtk-theme 'mocha-blue'
+```
+
+Uninstall:
+
+```bash
+./mocha-blue/install.sh --uninstall
+```
+
+Themes currently target GTK4. Some libadwaita apps may override custom theme
+styles, and GTK3 is not tested yet.
