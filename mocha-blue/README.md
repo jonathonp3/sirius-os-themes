@@ -44,12 +44,17 @@ cp -r gtk-4.0 ~/.local/share/themes/mocha-blue/
 gsettings set org.gnome.desktop.interface gtk-theme 'mocha-blue'
 ```
 
-## Tested apps
+## Verification
 
-- GNOME Settings
-- GNOME Files (Nautilus)
-- GNOME Text Editor
-- GTK4 demo apps
+![Mocha Blue GTK4 preview](screenshots/preview.png)
+
+- GTK 4.24.2 `GtkCssProvider` parse: 0 errors
+- Previewed with a real GTK4 widget window containing a headerbar, buttons,
+  entry, switch, checkbox, spinbutton, scale, progressbar, listbox, frame and
+  text view
+- `install.sh` tested against a temporary home directory
+- Not yet visually tested with GNOME Settings, Files or Text Editor
+- Not tested with libadwaita demo apps
 
 ## Limitations
 
