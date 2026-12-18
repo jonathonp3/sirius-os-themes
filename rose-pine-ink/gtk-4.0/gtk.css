@@ -1,0 +1,349 @@
+/* rose-pine-ink — dark GTK4 theme inspired by Rosé Pine */
+
+@define-color base #191724;
+@define-color surface #1f1d2e;
+@define-color overlay #26233a;
+@define-color muted #6e6a86;
+@define-color subtle #908caa;
+@define-color text #e0def4;
+@define-color love #eb6f92;
+@define-color gold #f6c177;
+@define-color rose #ebbcba;
+@define-color pine #31748f;
+@define-color foam #9ccfd8;
+@define-color iris #c4a7e7;
+@define-color highlight-low #21202e;
+@define-color highlight-med #403d52;
+@define-color highlight-high #524f67;
+
+/* Base window */
+window,
+.background {
+  background-color: @base;
+  color: @text;
+}
+
+/* Headerbar */
+headerbar {
+  background-color: @surface;
+  border-bottom: 1px solid @highlight-med;
+  padding: 6px 10px;
+  box-shadow: none;
+}
+headerbar windowcontrols button {
+  background-color: @overlay;
+  color: @text;
+  border-radius: 6px;
+}
+headerbar windowcontrols button:hover {
+  background-color: @highlight-med;
+}
+headerbar windowcontrols button:active {
+  background-color: @iris;
+  color: @base;
+}
+headerbar .title {
+  color: @text;
+  font-weight: 600;
+}
+headerbar .subtitle {
+  color: @subtle;
+}
+
+/* Sidebar */
+.sidebar {
+  background-color: @surface;
+  border-right: 1px solid @highlight-med;
+}
+.sidebar list row {
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+.sidebar list row:selected {
+  background-color: @iris;
+  color: @base;
+}
+.sidebar list row:hover:not(:selected) {
+  background-color: @highlight-med;
+}
+
+/* Lists */
+list,
+listview {
+  background-color: @base;
+  border: 1px solid @highlight-med;
+  border-radius: 8px;
+}
+list row,
+listview row {
+  padding: 10px 14px;
+  border-bottom: 1px solid @highlight-low;
+}
+list row:selected,
+listview row:selected {
+  background-color: @iris;
+  color: @base;
+}
+list row:hover:not(:selected),
+listview row:hover:not(:selected) {
+  background-color: @highlight-med;
+}
+
+/* Buttons */
+button {
+  background-color: @overlay;
+  color: @text;
+  border: 1px solid @highlight-med;
+  border-radius: 8px;
+  padding: 8px 16px;
+  min-height: 32px;
+}
+button:hover {
+  background-color: @highlight-med;
+  border-color: @highlight-high;
+}
+button:active {
+  background-color: @highlight-high;
+}
+button:disabled {
+  color: @muted;
+  background-color: @highlight-low;
+  border-color: @highlight-low;
+}
+button.suggested-action {
+  background-color: @pine;
+  color: @text;
+  border-color: @pine;
+}
+button.suggested-action:hover {
+  background-color: mix(@pine, @foam, 0.2);
+}
+button.destructive-action {
+  background-color: @love;
+  color: @base;
+  border-color: @love;
+}
+button.destructive-action:hover {
+  background-color: mix(@love, @rose, 0.2);
+}
+
+/* Popovers */
+popover {
+  background-color: @surface;
+  border: 1px solid @highlight-med;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+popover contents {
+  padding: 12px;
+}
+popover menu {
+  background-color: @surface;
+}
+popover menuitem {
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+popover menuitem:hover {
+  background-color: @highlight-med;
+}
+popover menuitem:active {
+  background-color: @iris;
+  color: @base;
+}
+
+/* Cards */
+card {
+  background-color: @surface;
+  border: 1px solid @highlight-med;
+  border-radius: 12px;
+  padding: 16px;
+}
+card:hover {
+  border-color: @highlight-high;
+}
+
+/* Switches */
+switch {
+  background-color: @highlight-med;
+  border-radius: 14px;
+  min-width: 48px;
+  min-height: 24px;
+}
+switch:checked {
+  background-color: @pine;
+}
+switch slider {
+  background-color: @text;
+  border-radius: 10px;
+  min-width: 20px;
+  min-height: 20px;
+}
+switch:disabled {
+  background-color: @highlight-low;
+}
+
+/* Checkbuttons */
+checkbutton {
+  color: @text;
+}
+check {
+  background-color: @surface;
+  border: 1px solid @highlight-med;
+  border-radius: 6px;
+  min-width: 18px;
+  min-height: 18px;
+}
+check:checked {
+  background-color: @iris;
+  border-color: @iris;
+  color: @base;
+}
+check:disabled {
+  background-color: @highlight-low;
+  border-color: @highlight-low;
+}
+
+/* Scrollbars */
+scrollbar {
+  background-color: @base;
+  border: none;
+}
+scrollbar slider {
+  background-color: @highlight-med;
+  border-radius: 6px;
+  min-width: 8px;
+  min-height: 40px;
+}
+scrollbar slider:hover {
+  background-color: @highlight-high;
+}
+
+/* Tooltips */
+tooltip {
+  background-color: @surface;
+  border: 1px solid @highlight-med;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+tooltip label {
+  color: @text;
+}
+
+/* Scales */
+scale {
+  min-height: 24px;
+}
+scale trough {
+  background-color: @highlight-med;
+  border-radius: 4px;
+  min-height: 6px;
+}
+scale slider {
+  background-color: @iris;
+  border-radius: 10px;
+  min-width: 20px;
+  min-height: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+scale slider:hover {
+  background-color: mix(@iris, @foam, 0.2);
+}
+
+/* Progressbars */
+progressbar {
+  min-height: 8px;
+}
+progressbar trough {
+  background-color: @highlight-med;
+  border-radius: 4px;
+}
+progressbar progress {
+  background-color: @foam;
+  border-radius: 4px;
+}
+
+/* Spinbuttons */
+spinbutton {
+  background-color: @surface;
+  border: 1px solid @highlight-med;
+  border-radius: 8px;
+}
+spinbutton:focus-within {
+  border-color: @iris;
+}
+spinbutton entry {
+  background-color: transparent;
+  border: none;
+}
+spinbutton button {
+  background-color: @overlay;
+  border: none;
+  border-radius: 6px;
+  min-width: 24px;
+}
+spinbutton button:hover {
+  background-color: @highlight-med;
+}
+
+/* Textviews */
+textview {
+  background-color: @surface;
+  color: @text;
+  border: 1px solid @highlight-med;
+  border-radius: 8px;
+  padding: 12px;
+}
+textview text {
+  background-color: transparent;
+}
+textview selection {
+  background-color: @iris;
+  color: @base;
+}
+
+/* Dialogs */
+dialog,
+messagedialog {
+  background-color: @surface;
+  border: 1px solid @highlight-med;
+  border-radius: 12px;
+}
+dialog label,
+messagedialog label {
+  color: @text;
+}
+
+/* Paned */
+paned > separator {
+  background-color: @highlight-med;
+  min-width: 2px;
+  min-height: 2px;
+}
+
+/* Frames */
+frame {
+  border: 1px solid @highlight-med;
+  border-radius: 8px;
+  background-color: @surface;
+}
+frame > label {
+  color: @subtle;
+  padding: 4px 8px;
+}
+
+/* Actionbars */
+actionbar {
+  background-color: @surface;
+  border-top: 1px solid @highlight-med;
+  padding: 8px 12px;
+}
+actionbar revealer {
+  padding: 8px;
+}
+
+/* Focus rings */
+*:focus-visible {
+  outline: 2px solid @iris;
+  outline-offset: 2px;
+}
