@@ -1,0 +1,384 @@
+/* Vague Dusk — dark GTK4/libadwaita theme */
+
+@define-color window_bg_color #141415;
+@define-color window_fg_color #cdcdcd;
+@define-color view_bg_color #141415;
+@define-color view_fg_color #cdcdcd;
+@define-color headerbar_bg_color #252530;
+@define-color headerbar_fg_color #cdcdcd;
+@define-color headerbar_border_color #333738;
+@define-color sidebar_bg_color #252530;
+@define-color sidebar_fg_color #cdcdcd;
+@define-color secondary_bg_color #333738;
+@define-color card_bg_color #252530;
+@define-color card_fg_color #cdcdcd;
+@define-color popover_bg_color #252530;
+@define-color popover_fg_color #cdcdcd;
+@define-color dialog_bg_color #252530;
+@define-color dialog_fg_color #cdcdcd;
+@define-color tooltip_bg_color #333738;
+@define-color tooltip_fg_color #cdcdcd;
+@define-color selected_bg_color #6e94b2;
+@define-color selected_fg_color #141415;
+@define-color accent_color #6e94b2;
+@define-color accent_bg_color #6e94b2;
+@define-color accent_fg_color #141415;
+@define-color destructive_color #d8647e;
+@define-color destructive_bg_color #d8647e;
+@define-color destructive_fg_color #141415;
+@define-color success_color #7fa563;
+@define-color success_bg_color #7fa563;
+@define-color success_fg_color #141415;
+@define-color warning_color #e0c080;
+@define-color warning_bg_color #e0c080;
+@define-color warning_fg_color #141415;
+@define-color error_color #d8647e;
+@define-color error_bg_color #d8647e;
+@define-color error_fg_color #141415;
+@define-color link_color #9ec4d8;
+@define-color visited_link_color #bb9dbd;
+@define-color text_color #cdcdcd;
+@define-color muted_color #8b8b8b;
+@define-color border_color #333738;
+@define-color focus_color #6e94b2;
+@define-color disabled_fg_color #8b8b8b;
+@define-color disabled_bg_color #252530;
+
+/* Base */
+window, .background {
+  background-color: @window_bg_color;
+  color: @window_fg_color;
+}
+
+/* Headerbar */
+headerbar {
+  background-color: @headerbar_bg_color;
+  color: @headerbar_fg_color;
+  border-bottom: 1px solid @headerbar_border_color;
+  min-height: 46px;
+  padding: 0 8px;
+}
+headerbar windowcontrols { margin: 0 4px; }
+headerbar .title { font-weight: 600; }
+headerbar button {
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: @headerbar_fg_color;
+}
+headerbar button:hover { background: alpha(@headerbar_fg_color, 0.1); }
+headerbar button:active { background: alpha(@headerbar_fg_color, 0.15); }
+headerbar button.suggested-action {
+  background: @accent_bg_color;
+  color: @accent_fg_color;
+}
+headerbar button.suggested-action:hover { background: alpha(@accent_bg_color, 0.85); }
+headerbar button.destructive-action {
+  background: @destructive_bg_color;
+  color: @destructive_fg_color;
+}
+headerbar button.destructive-action:hover { background: alpha(@destructive_bg_color, 0.85); }
+
+/* Sidebar */
+.sidebar {
+  background-color: @sidebar_bg_color;
+  color: @sidebar_fg_color;
+  border-right: 1px solid @border_color;
+}
+.sidebar row { padding: 8px 12px; border-radius: 6px; }
+.sidebar row:selected { background: @selected_bg_color; color: @selected_fg_color; }
+.sidebar row:hover:not(:selected) { background: alpha(@sidebar_fg_color, 0.08); }
+
+/* Lists */
+list, listview {
+  background: transparent;
+  color: @window_fg_color;
+}
+list row, listview row {
+  padding: 10px 14px;
+  border-bottom: 1px solid alpha(@border_color, 0.5);
+}
+list row:selected, listview row:selected {
+  background: @selected_bg_color;
+  color: @selected_fg_color;
+}
+list row:hover:not(:selected), listview row:hover:not(:selected) {
+  background: alpha(@window_fg_color, 0.06);
+}
+
+/* Buttons */
+button {
+  background: @secondary_bg_color;
+  color: @window_fg_color;
+  border: 1px solid @border_color;
+  border-radius: 8px;
+  padding: 8px 16px;
+  min-height: 32px;
+  transition: background 150ms ease;
+}
+button:hover { background: alpha(@window_fg_color, 0.12); }
+button:active { background: alpha(@window_fg_color, 0.18); }
+button:disabled { color: @disabled_fg_color; background: @disabled_bg_color; opacity: 0.5; }
+button.suggested-action {
+  background: @accent_bg_color;
+  color: @accent_fg_color;
+  border-color: @accent_color;
+}
+button.suggested-action:hover { background: alpha(@accent_bg_color, 0.85); }
+button.suggested-action:active { background: alpha(@accent_bg_color, 0.75); }
+button.destructive-action {
+  background: @destructive_bg_color;
+  color: @destructive_fg_color;
+  border-color: @destructive_color;
+}
+button.destructive-action:hover { background: alpha(@destructive_bg_color, 0.85); }
+button.destructive-action:active { background: alpha(@destructive_bg_color, 0.75); }
+button.flat { background: transparent; border: none; }
+button.flat:hover { background: alpha(@window_fg_color, 0.1); }
+
+/* Entries */
+entry, spinbutton, spinbutton entry {
+  background: @secondary_bg_color;
+  color: @window_fg_color;
+  border: 1px solid @border_color;
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-height: 32px;
+}
+entry:focus, spinbutton:focus-within {
+  border-color: @focus_color;
+  box-shadow: 0 0 0 2px alpha(@focus_color, 0.3);
+}
+entry:disabled { color: @disabled_fg_color; background: @disabled_bg_color; opacity: 0.5; }
+entry image { color: @muted_color; }
+
+/* Popovers */
+popover {
+  background: @popover_bg_color;
+  color: @popover_fg_color;
+  border: 1px solid @border_color;
+  border-radius: 12px;
+  padding: 8px;
+}
+popover contents { background: transparent; }
+popover menu { background: transparent; }
+popoverarrow {
+  background: @popover_bg_color;
+  border: 1px solid @border_color;
+}
+
+/* Menus */
+menu, .menu {
+  background: @popover_bg_color;
+  color: @popover_fg_color;
+  border: 1px solid @border_color;
+  border-radius: 8px;
+  padding: 4px 0;
+}
+menuitem {
+  padding: 8px 14px;
+  border-radius: 6px;
+  margin: 2px 4px;
+}
+menuitem:hover, menuitem:focus { background: alpha(@window_fg_color, 0.1); }
+menuitem:disabled { color: @disabled_fg_color; }
+menuitem accelerator { color: @muted_color; margin-left: 16px; }
+
+/* Cards */
+card, frame {
+  background: @card_bg_color;
+  color: @card_fg_color;
+  border: 1px solid @border_color;
+  border-radius: 12px;
+  padding: 16px;
+}
+card:hover { border-color: alpha(@accent_color, 0.5); }
+
+/* Switches */
+switch {
+  background: @secondary_bg_color;
+  border: 1px solid @border_color;
+  border-radius: 14px;
+  min-width: 48px;
+  min-height: 24px;
+}
+switch:checked {
+  background: @accent_bg_color;
+  border-color: @accent_color;
+}
+switch slider {
+  background: @window_fg_color;
+  border-radius: 50%;
+  min-width: 18px;
+  min-height: 18px;
+  margin: 2px;
+}
+switch:checked slider { background: @accent_fg_color; }
+switch:disabled { opacity: 0.5; }
+
+/* Checkboxes */
+check {
+  background: @secondary_bg_color;
+  border: 1px solid @border_color;
+  border-radius: 6px;
+  min-width: 18px;
+  min-height: 18px;
+}
+check:checked {
+  background: @accent_bg_color;
+  border-color: @accent_color;
+}
+check:checked {
+  -gtk-icon-source: -gtk-recolor(url("asset:///checkbox-checked.svg"));
+}
+check:disabled { opacity: 0.5; }
+
+/* Radio buttons */
+radio {
+  background: @secondary_bg_color;
+  border: 1px solid @border_color;
+  border-radius: 50%;
+  min-width: 18px;
+  min-height: 18px;
+}
+radio:checked {
+  background: @accent_bg_color;
+  border-color: @accent_color;
+}
+radio:disabled { opacity: 0.5; }
+
+/* Scrollbars */
+scrollbar {
+  background: transparent;
+  border: none;
+}
+scrollbar slider {
+  background: alpha(@window_fg_color, 0.3);
+  border-radius: 10px;
+  min-width: 8px;
+  min-height: 40px;
+  margin: 2px;
+}
+scrollbar slider:hover { background: alpha(@window_fg_color, 0.5); }
+scrollbar slider:active { background: alpha(@window_fg_color, 0.6); }
+
+/* Tooltips */
+tooltip {
+  background: @tooltip_bg_color;
+  color: @tooltip_fg_color;
+  border: 1px solid @border_color;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+tooltip label { color: @tooltip_fg_color; }
+
+/* Scales */
+scale {
+  min-height: 24px;
+}
+scale trough {
+  background: @secondary_bg_color;
+  border: 1px solid @border_color;
+  border-radius: 10px;
+  min-height: 8px;
+}
+scale highlight {
+  background: @accent_bg_color;
+  border-radius: 10px;
+}
+scale slider {
+  background: @window_fg_color;
+  border: 2px solid @accent_color;
+  border-radius: 50%;
+  min-width: 18px;
+  min-height: 18px;
+  margin: -6px;
+}
+scale slider:hover { background: alpha(@window_fg_color, 0.9); }
+scale:disabled { opacity: 0.5; }
+
+/* Progressbars */
+progressbar {
+  min-height: 8px;
+}
+progressbar trough {
+  background: @secondary_bg_color;
+  border: 1px solid @border_color;
+  border-radius: 10px;
+  min-height: 8px;
+}
+progressbar progress {
+  background: @accent_bg_color;
+  border-radius: 10px;
+}
+
+/* Selection */
+selection {
+  background: @selected_bg_color;
+  color: @selected_fg_color;
+}
+
+/* Focus rings */
+*:focus-visible {
+  outline: 2px solid @focus_color;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Spinbuttons */
+spinbutton {
+  background: @secondary_bg_color;
+  border: 1px solid @border_color;
+  border-radius: 8px;
+  min-height: 32px;
+}
+spinbutton entry {
+  background: transparent;
+  border: none;
+  color: @window_fg_color;
+}
+spinbutton button {
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 4px;
+}
+spinbutton button:hover { background: alpha(@window_fg_color, 0.1); }
+spinbutton button:active { background: alpha(@window_fg_color, 0.15); }
+
+/* Textviews */
+textview {
+  background: @view_bg_color;
+  color: @view_fg_color;
+}
+textview text {
+  background: transparent;
+  color: @view_fg_color;
+}
+
+/* Dialogs */
+dialog, .dialog {
+  background: @dialog_bg_color;
+  color: @dialog_fg_color;
+  border: 1px solid @border_color;
+  border-radius: 12px;
+}
+dialog buttonbox { padding: 12px; }
+
+/* Paned */
+paned > separator {
+  background: @border_color;
+  min-width: 1px;
+  min-height: 1px;
+}
+
+/* Actionbars */
+actionbar {
+  background: @headerbar_bg_color;
+  border-top: 1px solid @border_color;
+  padding: 8px;
+}
+actionbar > revealer > box { padding: 8px; }
