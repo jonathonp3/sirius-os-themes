@@ -29,5 +29,26 @@ Uninstall:
 ./mocha-blue/install.sh --uninstall
 ```
 
+### Vague Dusk
+
+A dark GTK4/libadwaita theme inspired by Vague GTK. See the
+[Vague Dusk README](vague-dusk/README.md) for the full palette, known visual
+limitations, and verification results.
+
+![Vague Dusk GTK4 preview](vague-dusk/screenshots/preview.png)
+
+Install and apply:
+
+```bash
+./vague-dusk/install.sh
+gsettings set org.gnome.desktop.interface gtk-theme 'vague-dusk'
+```
+
+Uninstall:
+
+```bash
+./vague-dusk/install.sh --uninstall
+```
+
 Themes currently target GTK4. Some libadwaita apps may override custom theme
 styles, and GTK3 is not tested yet.

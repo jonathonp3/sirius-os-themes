@@ -50,7 +50,7 @@ Or use GNOME Tweaks / Settings > Appearance.
 
 ## Vision Critique Results
 
-**Screenshot:** `screenshots/preview.png` (900×700, captured via `import -window`)
+**Screenshot:** `screenshots/preview.png` (924×724, captured via `import -window`)
 
 **Critique prompt:** "Review this GTK4 theme screenshot for contrast, readability, and broken widgets."
 
