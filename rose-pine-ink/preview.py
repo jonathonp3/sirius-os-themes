@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 import gi
 gi.require_version('Gtk', '4.0')
-from gi.repository import Gtk, Gio
+from gi.repository import GLib, Gtk
 
-class PreviewWindow(Gtk.ApplicationWindow):
-    def __init__(self, app):
-        super().__init__(application=app, title="Rose Pine Ink Preview")
+class PreviewWindow(Gtk.Window):
+    def __init__(self):
+        super().__init__()
+        self.set_title("Rose Pine Ink Preview")
         self.set_default_size(900, 700)
         
         header = Gtk.HeaderBar()
@@ -57,7 +58,8 @@ class PreviewWindow(Gtk.ApplicationWindow):
         scrolled.set_vexpand(True)
         listbox = Gtk.ListBox()
         for i in range(5):
-            row = Gtk.Label(label=f"List item {i+1}")
+            row = Gtk.Label(label=f"List item {i+1}", xalign=0)
+            row.set_hexpand(True)
             row.set_margin_top(8)
             row.set_margin_bottom(8)
             row.set_margin_start(12)
@@ -69,16 +71,17 @@ class PreviewWindow(Gtk.ApplicationWindow):
         
         self.set_child(main_box)
 
-class PreviewApp(Gtk.Application):
-    def __init__(self):
-        super().__init__(application_id="org.rosepineink.preview")
-    
-    def do_activate(self):
-        win = PreviewWindow(self)
-        win.present()
-        # Auto-quit after 12 seconds
-        Gio.timeout_add_seconds(12, lambda: self.quit() or True)
+def main():
+    Gtk.init()
+    settings = Gtk.Settings.get_default()
+    settings.set_property("gtk-theme-name", "rose-pine-ink")
+    settings.set_property("gtk-application-prefer-dark-theme", True)
+    print("gtk-theme-name:", settings.get_property("gtk-theme-name"), flush=True)
+    win = PreviewWindow()
+    win.present()
+    loop = GLib.MainLoop()
+    GLib.timeout_add_seconds(12, lambda *_: (loop.quit(), False)[1])
+    loop.run()
 
 if __name__ == "__main__":
-    app = PreviewApp()
-    app.run(None)
+    main()

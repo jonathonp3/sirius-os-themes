@@ -50,5 +50,27 @@ Uninstall:
 ./vague-dusk/install.sh --uninstall
 ```
 
+### Rose Pine Ink
+
+A dark GTK4/libadwaita theme inspired by Rosé Pine, using deep ink-purple
+surfaces, muted lavender text, and iris/rose accents. See the
+[Rose Pine Ink README](rose-pine-ink/README.md) for the palette and verification
+results.
+
+![Rose Pine Ink GTK4 preview](rose-pine-ink/screenshots/preview.png)
+
+Install and apply:
+
+```bash
+./rose-pine-ink/install.sh
+gsettings set org.gnome.desktop.interface gtk-theme 'rose-pine-ink'
+```
+
+Uninstall:
+
+```bash
+./rose-pine-ink/install.sh --uninstall
+```
+
 Themes currently target GTK4. Some libadwaita apps may override custom theme
 styles, and GTK3 is not tested yet.

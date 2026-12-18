@@ -44,18 +44,23 @@ gsettings set org.gnome.desktop.interface gtk-theme 'rose-pine-ink'
 
 - CSS validated with Gtk.CssProvider: 0 parse errors
 - install.sh tested with temporary HOME: install and uninstall both work
-- Preview script runs and captures screenshot
-- Vision critique: screenshot shows light theme (GTK4 default), not dark theme — theme not applied in preview
+- Preview script applies the theme with Gtk.Settings and captures the real
+  924×724 preview window
+- Vision critique performed on the actual dark-theme screenshot using the
+  multimodal local model:
+  - No blocking contrast, readability, or broken-widget issues
+  - Disabled button label is muted but intentionally low contrast
+  - Unchecked checkbox and off toggle outlines are legible but low contrast
 
 ## Limitations
 
 - This is a GTK4 theme only; GTK3 applications will not use it
 - libadwaita apps may override some styling
-- Preview screenshot shows GTK4 default light theme, not the dark rose-pine-ink theme — the theme is not being applied in the preview environment
+- Some disabled/unchecked controls have intentionally muted contrast
 
 ## Files
 
-- `gtk-4.0/gtk.css` — main stylesheet (349 lines)
+- `gtk-4.0/gtk.css` — main stylesheet
 - `install.sh` — installer with --uninstall support
 - `preview.py` — plain GTK4 widget preview
-- `screenshots/preview.png` — captured preview window
+- `screenshots/preview.png` — verified dark-theme preview screenshot
