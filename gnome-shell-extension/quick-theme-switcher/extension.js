@@ -13,14 +13,6 @@ import * as QuickSettings from 'resource:///org/gnome/shell/ui/quickSettings.js'
 const SETTINGS_SCHEMA = 'org.gnome.desktop.interface';
 const ICON_NAME = 'applications-graphics-symbolic';
 const DEFAULT_THEME = 'Adwaita';
-const USER_GTK_CONFIG_DIR = GLib.build_filenamev([
-    GLib.get_user_config_dir(), 'gtk-4.0',
-]);
-const USER_GTK_CSS = GLib.build_filenamev([USER_GTK_CONFIG_DIR, 'gtk.css']);
-const USER_GTK_CSS_BACKUP = `${USER_GTK_CSS}.quick-theme-switcher-backup`;
-const USER_GTK_CSS_MARKER = GLib.build_filenamev([
-    USER_GTK_CONFIG_DIR, '.quick-theme-switcher-managed',
-]);
 
 function themeLabel(name) {
     return name
@@ -80,17 +72,6 @@ function discoverThemes() {
         themeLabel(a).localeCompare(themeLabel(b)));
 }
 
-function findThemeCss(name) {
-    for (const directory of themeDirectories()) {
-        const css = GLib.build_filenamev([
-            directory, name, 'gtk-4.0', 'gtk.css',
-        ]);
-        if (GLib.file_test(css, GLib.FileTest.IS_REGULAR))
-            return css;
-    }
-    return null;
-}
-
 function findShellCss(name) {
     for (const directory of themeDirectories()) {
         const css = GLib.build_filenamev([
@@ -128,55 +109,6 @@ function shellThemeSettings() {
     return null;
 }
 
-function writeUserCss(themeName) {
-    const source = findThemeCss(themeName);
-    if (!source)
-        return;
-
-    try {
-        const configDir = Gio.File.new_for_path(USER_GTK_CONFIG_DIR);
-        if (!configDir.query_exists(null))
-            configDir.make_directory_with_parents(null);
-
-        const target = Gio.File.new_for_path(USER_GTK_CSS);
-        const backup = Gio.File.new_for_path(USER_GTK_CSS_BACKUP);
-        const marker = Gio.File.new_for_path(USER_GTK_CSS_MARKER);
-
-        if (!marker.query_exists(null) &&
-            target.query_exists(null) &&
-            !backup.query_exists(null)) {
-            target.move(backup, Gio.FileCopyFlags.OVERWRITE, null, null);
-        }
-
-        const [, contents] = GLib.file_get_contents(source);
-        target.replace_contents(
-            contents, null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null);
-        marker.replace_contents(
-            new Uint8Array(0), null, false,
-            Gio.FileCreateFlags.REPLACE_DESTINATION, null);
-    } catch (error) {
-        console.warn(`Quick Theme Switcher: could not write ${USER_GTK_CSS}: ${error.message}`);
-    }
-}
-
-function restoreUserCss() {
-    try {
-        const marker = Gio.File.new_for_path(USER_GTK_CSS_MARKER);
-        if (!marker.query_exists(null))
-            return;
-
-        const target = Gio.File.new_for_path(USER_GTK_CSS);
-        const backup = Gio.File.new_for_path(USER_GTK_CSS_BACKUP);
-        if (target.query_exists(null))
-            target.delete(null);
-        if (backup.query_exists(null))
-            backup.move(target, Gio.FileCopyFlags.OVERWRITE, null, null);
-        marker.delete(null);
-    } catch (error) {
-        console.warn(`Quick Theme Switcher: could not restore ${USER_GTK_CSS}: ${error.message}`);
-    }
-}
-
 const ThemeMenuToggle = GObject.registerClass(
 class ThemeMenuToggle extends QuickSettings.QuickMenuToggle {
     _init(settings) {
@@ -199,21 +131,16 @@ class ThemeMenuToggle extends QuickSettings.QuickMenuToggle {
         this._colorSchemeChangedId = this._settings.connect(
             'changed::color-scheme', () => this._onSettingsChanged());
         this._sync();
-        this._syncUserCss();
+        this._syncShellTheme();
     }
 
     _onSettingsChanged() {
         this._sync();
-        this._syncUserCss();
+        this._syncShellTheme();
     }
 
-    _syncUserCss() {
+    _syncShellTheme() {
         const theme = this._settings.get_string('gtk-theme');
-        if (theme === DEFAULT_THEME || theme === 'Default')
-            restoreUserCss();
-        else
-            writeUserCss(theme);
-
         const shellSettings = shellThemeSettings();
         if (shellSettings) {
             if (theme === DEFAULT_THEME || theme === 'Default' ||
