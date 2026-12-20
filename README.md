@@ -74,3 +74,12 @@ Uninstall:
 
 Themes currently target GTK4. Some libadwaita apps may override custom theme
 styles, and GTK3 is not tested yet.
+
+## GNOME Shell Quick Theme Switcher
+
+`gnome-shell-extension/quick-theme-switcher` adds a **Theme** tile to GNOME
+quick settings. It lists Default, Dark, and installed GTK4 themes such as
+Mocha Blue.
+
+See [the extension README](gnome-shell-extension/quick-theme-switcher/README.md)
+for installation details.
