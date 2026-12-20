@@ -8,8 +8,13 @@ It lists:
 - Dark
 - Installed GTK4 themes discovered from user and system theme directories, including Mocha Blue
 
-Selecting a custom theme sets `gtk-theme` and uses the dark color scheme. Built-in
-Default and Dark set `gtk-theme` to Adwaita and switch `color-scheme` accordingly.
+Selecting a custom theme sets `gtk-theme`, uses the dark color scheme, and
+installs the theme CSS as `~/.config/gtk-4.0/gtk.css` so libadwaita/GTK4 apps
+use it without per-app configuration. Built-in Default and Dark set `gtk-theme`
+to Adwaita, switch `color-scheme`, and restore any previous user `gtk.css`.
+
+GNOME Shell (top bar, overview, quick settings) uses a separate shell theme and
+is not changed by a GTK4 CSS theme.
 
 ## Install
 
