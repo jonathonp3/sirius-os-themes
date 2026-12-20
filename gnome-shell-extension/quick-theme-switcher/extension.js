@@ -91,6 +91,43 @@ function findThemeCss(name) {
     return null;
 }
 
+function findShellCss(name) {
+    for (const directory of themeDirectories()) {
+        const css = GLib.build_filenamev([
+            directory, name, 'gnome-shell', 'gnome-shell.css',
+        ]);
+        if (GLib.file_test(css, GLib.FileTest.IS_REGULAR))
+            return css;
+    }
+    return null;
+}
+
+function shellThemeSettings() {
+    const schemaId = 'org.gnome.shell.extensions.user-theme';
+    const extension = 'user-theme@gnome-shell-extensions.gcampax.github.com';
+    const directories = [
+        GLib.build_filenamev([
+            GLib.get_user_data_dir(), 'gnome-shell', 'extensions',
+            extension, 'schemas',
+        ]),
+        ...GLib.get_system_data_dirs().map(dir => GLib.build_filenamev([
+            dir, 'gnome-shell', 'extensions', extension, 'schemas',
+        ])),
+    ];
+    for (const directory of directories) {
+        try {
+            const source = Gio.SettingsSchemaSource.new_from_directory(
+                directory, Gio.SettingsSchemaSource.get_default(), false);
+            const schema = source.lookup(schemaId, true);
+            if (schema)
+                return new Gio.Settings({settings_schema: schema});
+        } catch {
+            continue;
+        }
+    }
+    return null;
+}
+
 function writeUserCss(themeName) {
     const source = findThemeCss(themeName);
     if (!source)
@@ -176,6 +213,16 @@ class ThemeMenuToggle extends QuickSettings.QuickMenuToggle {
             restoreUserCss();
         else
             writeUserCss(theme);
+
+        const shellSettings = shellThemeSettings();
+        if (shellSettings) {
+            if (theme === DEFAULT_THEME || theme === 'Default' ||
+                !findShellCss(theme)) {
+                shellSettings.set_string('name', '');
+            } else {
+                shellSettings.set_string('name', theme);
+            }
+        }
     }
 
     _buildMenu() {

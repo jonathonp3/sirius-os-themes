@@ -9,8 +9,9 @@ screenshot.
 ### Mocha Blue
 
 A dark GTK4/libadwaita theme inspired by Catppuccin Mocha with gradient-blue
-accents. See the [Mocha Blue README](mocha-blue/README.md) for the full palette,
-limits, and details.
+accents, plus a matching GNOME Shell 51 theme. See the
+[Mocha Blue README](mocha-blue/README.md) for the full palette, limits, and
+details.
 
 ![Mocha Blue GTK4 preview](mocha-blue/screenshots/preview.png)
 
@@ -78,8 +79,8 @@ styles, and GTK3 is not tested yet.
 ## GNOME Shell Quick Theme Switcher
 
 `gnome-shell-extension/quick-theme-switcher` adds a **Theme** tile to GNOME
-quick settings. It lists Default, Dark, and installed GTK4 themes such as
-Mocha Blue.
+quick settings. It lists Default, Dark, and installed GTK4 themes such as Mocha Blue, and
+switches the matching GNOME Shell theme when User Themes is enabled.
 
 See [the extension README](gnome-shell-extension/quick-theme-switcher/README.md)
 for installation details.

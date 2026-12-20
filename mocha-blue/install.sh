@@ -22,6 +22,9 @@ uninstall() {
 install() {
   mkdir -p "${INSTALL_DIR}"
   cp -r "${SCRIPT_DIR}/gtk-4.0" "${INSTALL_DIR}/"
+  if [[ -d "${SCRIPT_DIR}/gnome-shell" ]]; then
+    cp -r "${SCRIPT_DIR}/gnome-shell" "${INSTALL_DIR}/"
+  fi
   echo "Installed ${THEME_NAME} to ${INSTALL_DIR}"
   echo "Apply with: gsettings set org.gnome.desktop.interface gtk-theme '${THEME_NAME}'"
 }

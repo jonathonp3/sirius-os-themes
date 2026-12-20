@@ -61,3 +61,18 @@ gsettings set org.gnome.desktop.interface gtk-theme 'mocha-blue'
 - Some apps with custom CSS may not fully respect theme colors.
 - libadwaita apps may override some widget styles.
 - Not tested on GTK3 applications.
+
+## GNOME Shell theme
+
+Mocha Blue now includes a matching GNOME Shell 51 stylesheet at
+`gnome-shell/gnome-shell.css`.
+
+Install it with the theme, then enable the **User Themes** extension and select
+`mocha-blue` as the Shell theme:
+
+```bash
+gnome-extensions enable user-theme@gnome-shell-extensions.gcampax.github.com
+gsettings --schemadir ~/.local/share/gnome-shell/extensions/user-theme@gnome-shell-extensions.gcampax.github.com/schemas   set org.gnome.shell.extensions.user-theme name 'mocha-blue'
+```
+
+The Quick Theme Switcher extension can also switch the Shell theme automatically.
